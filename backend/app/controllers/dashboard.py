@@ -5,7 +5,7 @@ from app.database import get_db
 from app.services.dashboard import DashboardService
 from app.utils.response import success
 
-router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
+router = APIRouter(prefix="/api/dashboard", tags=["数据看板"])
 
 
 @router.get("/stats")

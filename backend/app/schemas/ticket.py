@@ -16,14 +16,14 @@ class TicketCreate(BaseModel):
     @classmethod
     def title_not_empty(cls, v: str) -> str:
         if not v.strip():
-            raise ValueError("title cannot be empty")
+            raise ValueError("标题不能为空")
         return v.strip()
 
     @field_validator("due_date")
     @classmethod
     def due_date_not_past(cls, v: Optional[date]) -> Optional[date]:
         if v and v < date.today():
-            raise ValueError("due_date cannot be in the past")
+            raise ValueError("截止日期不能早于今天")
         return v
 
 
@@ -39,14 +39,14 @@ class TicketUpdate(BaseModel):
     @classmethod
     def title_not_empty(cls, v: Optional[str]) -> Optional[str]:
         if v is not None and not v.strip():
-            raise ValueError("title cannot be empty")
+            raise ValueError("标题不能为空")
         return v.strip() if v else v
 
     @field_validator("due_date")
     @classmethod
     def due_date_not_past(cls, v: Optional[date]) -> Optional[date]:
         if v and v < date.today():
-            raise ValueError("due_date cannot be in the past")
+            raise ValueError("截止日期不能早于今天")
         return v
 
 

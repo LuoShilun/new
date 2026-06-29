@@ -1,134 +1,131 @@
-# Ticket Management System
+# 工单管理系统
 
-Enterprise-grade ticket management system with CRUD operations, filtering, pagination, and data statistics dashboard.
+企业级工单管理后台，支持工单的创建、查询、更新、删除，并配套数据统计看板。采用前后端分离架构，数据持久化存储。
 
-## Tech Stack
+## 技术栈
 
-### Backend
-| Technology | Purpose |
-|-----------|---------|
-| Python 3.11+ | Runtime |
-| FastAPI | Web framework (auto-generated Swagger docs) |
+### 后端
+| 技术 | 用途 |
+|------|------|
+| Python 3.11+ | 运行环境 |
+| FastAPI | Web 框架（自动生成 Swagger 文档） |
 | SQLAlchemy 2.0 | ORM |
-| SQLite | Database (file-based, zero config) |
+| SQLite | 数据库（文件存储，零配置） |
 
-### Frontend
-| Technology | Purpose |
-|-----------|---------|
-| React 18 + TypeScript | UI framework |
-| Vite | Build tool |
-| Ant Design 5 | UI component library |
-| Zustand | State management |
-| Axios | HTTP client |
-| ECharts | Charts (bar chart, line chart) |
-| react-router-dom | Routing |
+### 前端
+| 技术 | 用途 |
+|------|------|
+| React 18 + TypeScript | UI 框架 |
+| Vite | 构建工具 |
+| Ant Design 5 | UI 组件库 |
+| Zustand | 状态管理 |
+| Axios | HTTP 客户端 |
+| ECharts | 图表（柱状图、折线图） |
+| react-router-dom | 路由 |
 
-## Project Structure
+## 项目结构
 
 ```
 newProject/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                 # FastAPI entry, CORS, global error handler
-│   │   ├── config.py               # pydantic-settings configuration
-│   │   ├── database.py             # SQLAlchemy engine & session
-│   │   ├── models/                 # User & Ticket ORM models
-│   │   ├── schemas/                # Pydantic request/response schemas
-│   │   ├── controllers/            # Route handlers
-│   │   ├── services/               # Business logic layer
-│   │   ├── repositories/           # Data access layer
-│   │   └── utils/                  # Unified response format
-│   ├── seed_data.py                # Seed 8 users + 36 tickets
+│   │   ├── main.py                 # FastAPI 入口、CORS、全局异常处理
+│   │   ├── config.py               # 环境变量配置
+│   │   ├── database.py             # SQLAlchemy 引擎和会话
+│   │   ├── models/                 # User & Ticket ORM 模型
+│   │   ├── schemas/                # Pydantic 请求/响应模型
+│   │   ├── controllers/            # 路由层
+│   │   ├── services/               # 业务逻辑层
+│   │   ├── repositories/           # 数据访问层
+│   │   └── utils/                  # 统一响应格式
+│   ├── seed_data.py                # 种子数据（8 用户 + 36 工单）
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/
 │   ├── src/
-│   │   ├── App.tsx                 # Router & layout
-│   │   ├── api/client.ts           # Axios instance
-│   │   ├── types/index.ts          # TypeScript type definitions
-│   │   ├── store/                  # Zustand stores (ticket, dashboard)
-│   │   ├── pages/                  # TicketList, TicketDetail, Dashboard
-│   │   └── components/             # StatusTag, PriorityTag, TicketForm
+│   │   ├── App.tsx                 # 路由和布局
+│   │   ├── api/client.ts           # Axios 实例
+│   │   ├── types/index.ts          # TypeScript 类型定义
+│   │   ├── store/                  # Zustand 状态管理
+│   │   ├── pages/                  # 页面组件
+│   │   └── components/             # 通用组件
 │   ├── package.json
 │   └── vite.config.ts
 └── README.md
 ```
 
-## Local Setup
+## 本地启动
 
-### Prerequisites
+### 环境要求
 - Python 3.11+
 - Node.js 18+
 - npm
 
-### Backend
+### 后端
 
 ```bash
-# Navigate to backend directory
+# 进入后端目录
 cd backend
 
-# Create virtual environment (optional but recommended)
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# or: venv\Scripts\activate  # Windows
-
-# Install dependencies
+# 安装依赖
 pip install -r requirements.txt
 
-# Seed database (creates tickets.db with 8 users + 36 tickets)
+# 初始化种子数据（创建 8 个用户 + 36 条工单）
 python seed_data.py
 
-# Start server
+# 启动服务
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 
-# API will be available at: http://localhost:8000
-# Swagger docs at: http://localhost:8000/docs
+# API 地址：http://localhost:8000
+# Swagger 文档：http://localhost:8000/docs
 ```
 
-### Frontend
+### 前端
 
 ```bash
-# Navigate to frontend directory
+# 进入前端目录
 cd frontend
 
-# Install dependencies
+# 安装依赖
 npm install
 
-# Start dev server
+# 启动开发服务器
 npm run dev
 
-# Open http://localhost:5173 in browser
+# 浏览器打开 http://localhost:5173
 ```
 
-## Environment Variables
+## 环境变量配置
 
-Copy `.env.example` to `.env` in the `backend/` directory:
+将 `backend/.env.example` 复制为 `backend/.env`：
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DATABASE_URL` | `sqlite:///./tickets.db` | Database connection string |
-| `HOST` | `0.0.0.0` | Server bind address |
-| `PORT` | `8000` | Server port |
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `DATABASE_URL` | `sqlite:///./tickets.db` | 数据库连接字符串 |
+| `HOST` | `0.0.0.0` | 服务监听地址 |
+| `PORT` | `8000` | 服务端口 |
 
-To use PostgreSQL instead of SQLite:
+如需切换为 PostgreSQL：
+
 ```
 DATABASE_URL=postgresql://user:password@localhost:5432/tickets
 ```
 
-## API Endpoints
+## API 接口
 
-| Method | Path | Description | Query Parameters |
-|--------|------|-------------|-----------------|
-| GET | `/api/tickets` | List tickets (paginated) | `page`, `page_size`, `status`, `priority`, `assignee_id`, `start_date`, `end_date`, `sort_order` |
-| POST | `/api/tickets` | Create ticket | — |
-| GET | `/api/tickets/{id}` | Get ticket detail | — |
-| PUT | `/api/tickets/{id}` | Update ticket | — |
-| DELETE | `/api/tickets/{id}` | Delete ticket | — |
-| GET | `/api/users` | List all users | — |
-| GET | `/api/dashboard/stats` | Statistics (total, pending, overdue, completion rate) | — |
-| GET | `/api/dashboard/charts` | Charts data (assignee distribution + 7-day trend) | — |
+| 方法 | 路径 | 说明 | 查询参数 |
+|------|------|------|----------|
+| GET | `/api/tickets` | 工单列表（分页） | `page`, `page_size`, `status`, `priority`, `assignee_id`, `start_date`, `end_date`, `sort_order` |
+| POST | `/api/tickets` | 创建工单 | — |
+| GET | `/api/tickets/{id}` | 工单详情 | — |
+| PUT | `/api/tickets/{id}` | 更新工单 | — |
+| DELETE | `/api/tickets/{id}` | 删除工单 | — |
+| GET | `/api/users` | 用户列表 | — |
+| GET | `/api/dashboard/stats` | 统计概览（总数/待处理/逾期/完成率） | — |
+| GET | `/api/dashboard/charts` | 图表数据（负责人分布 + 7日趋势） | — |
 
-All responses follow the format:
+所有响应格式统一：
+
 ```json
 {
   "code": 200,
@@ -137,9 +134,9 @@ All responses follow the format:
 }
 ```
 
-Interactive Swagger documentation is available at `/docs` when the backend is running.
+交互式 API 文档请访问 `/docs`（启动后端后）。
 
-## Seed Data
+## 种子数据
 
-- **8 users**: 2 admins + 6 members
-- **36 tickets**: various statuses (open/in_progress/resolved/closed), priorities (low/medium/high/critical), and due dates (including overdue)
+- **8 个用户**：2 个管理员 + 6 个普通成员
+- **36 条工单**：涵盖多种状态（待处理/进行中/已解决/已关闭）、优先级（低/中/高/紧急）和截止日期（含逾期工单）

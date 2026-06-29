@@ -5,7 +5,7 @@ from app.database import get_db
 from app.services.user import UserService
 from app.utils.response import success
 
-router = APIRouter(prefix="/api/users", tags=["Users"])
+router = APIRouter(prefix="/api/users", tags=["用户"])
 
 
 @router.get("")

@@ -9,7 +9,7 @@ from app.schemas.ticket import TicketCreate, TicketUpdate
 from app.services.ticket import TicketService
 from app.utils.response import success
 
-router = APIRouter(prefix="/api/tickets", tags=["Tickets"])
+router = APIRouter(prefix="/api/tickets", tags=["工单"])
 
 
 @router.get("")
@@ -49,18 +49,18 @@ def get_ticket(ticket_id: int, db: Session = Depends(get_db)):
 def create_ticket(data: TicketCreate, db: Session = Depends(get_db)):
     service = TicketService(db)
     result = service.create_ticket(data.model_dump())
-    return success(result, "Ticket created")
+    return success(result, "工单创建成功")
 
 
 @router.put("/{ticket_id}")
 def update_ticket(ticket_id: int, data: TicketUpdate, db: Session = Depends(get_db)):
     service = TicketService(db)
     result = service.update_ticket(ticket_id, data.model_dump(exclude_none=True))
-    return success(result, "Ticket updated")
+    return success(result, "工单更新成功")
 
 
 @router.delete("/{ticket_id}")
 def delete_ticket(ticket_id: int, db: Session = Depends(get_db)):
     service = TicketService(db)
     service.delete_ticket(ticket_id)
-    return success(message="Ticket deleted")
+    return success(message="工单删除成功")

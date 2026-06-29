@@ -45,8 +45,8 @@ const TicketForm = ({ open, editingTicket, users, onClose, onSubmit }: Props) =>
       await onSubmit(payload);
       onClose();
     } catch (err: any) {
-      if (err.errorFields) return; // validation error
-      message.error(err.message || 'Operation failed');
+      if (err.errorFields) return; // 表单验证错误，不提示
+      message.error(err.message || '操作失败');
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ const TicketForm = ({ open, editingTicket, users, onClose, onSubmit }: Props) =>
 
   return (
     <Modal
-      title={editingTicket ? 'Edit Ticket' : 'Create Ticket'}
+      title={editingTicket ? '编辑工单' : '创建工单'}
       open={open}
       onOk={handleOk}
       onCancel={onClose}
@@ -63,32 +63,32 @@ const TicketForm = ({ open, editingTicket, users, onClose, onSubmit }: Props) =>
       width={560}
     >
       <Form form={form} layout="vertical" initialValues={{ priority: 'medium', status: 'open' }}>
-        <Form.Item name="title" label="Title" rules={[{ required: true, message: 'Title is required' }]}>
-          <Input placeholder="Enter ticket title" />
+        <Form.Item name="title" label="标题" rules={[{ required: true, message: '请输入标题' }]}>
+          <Input placeholder="请输入工单标题" />
         </Form.Item>
-        <Form.Item name="description" label="Description">
-          <Input.TextArea rows={3} placeholder="Optional description" />
+        <Form.Item name="description" label="描述">
+          <Input.TextArea rows={3} placeholder="可选，输入工单描述" />
         </Form.Item>
         {editingTicket && (
-          <Form.Item name="status" label="Status" rules={[{ required: true }]}>
+          <Form.Item name="status" label="状态" rules={[{ required: true }]}>
             <Select>
-              <Select.Option value="open">Open</Select.Option>
-              <Select.Option value="in_progress">In Progress</Select.Option>
-              <Select.Option value="resolved">Resolved</Select.Option>
-              <Select.Option value="closed">Closed</Select.Option>
+              <Select.Option value="open">待处理</Select.Option>
+              <Select.Option value="in_progress">进行中</Select.Option>
+              <Select.Option value="resolved">已解决</Select.Option>
+              <Select.Option value="closed">已关闭</Select.Option>
             </Select>
           </Form.Item>
         )}
-        <Form.Item name="priority" label="Priority" rules={[{ required: true }]}>
+        <Form.Item name="priority" label="优先级" rules={[{ required: true }]}>
           <Select>
-            <Select.Option value="low">Low</Select.Option>
-            <Select.Option value="medium">Medium</Select.Option>
-            <Select.Option value="high">High</Select.Option>
-            <Select.Option value="critical">Critical</Select.Option>
+            <Select.Option value="low">低</Select.Option>
+            <Select.Option value="medium">中</Select.Option>
+            <Select.Option value="high">高</Select.Option>
+            <Select.Option value="critical">紧急</Select.Option>
           </Select>
         </Form.Item>
-        <Form.Item name="assignee_id" label="Assignee">
-          <Select allowClear placeholder="Select assignee">
+        <Form.Item name="assignee_id" label="负责人">
+          <Select allowClear placeholder="选择负责人">
             {users.map((u) => (
               <Select.Option key={u.id} value={u.id}>
                 {u.name}
@@ -98,12 +98,12 @@ const TicketForm = ({ open, editingTicket, users, onClose, onSubmit }: Props) =>
         </Form.Item>
         <Form.Item
           name="due_date"
-          label="Due Date"
+          label="截止日期"
           rules={[
             {
               validator: (_, value) => {
                 if (value && value.isBefore(dayjs().startOf('day'))) {
-                  return Promise.reject(new Error('Due date cannot be in the past'));
+                  return Promise.reject(new Error('截止日期不能早于今天'));
                 }
                 return Promise.resolve();
               },

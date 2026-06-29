@@ -2,10 +2,10 @@ import { Tag } from 'antd';
 import type { TicketPriority } from '../types';
 
 const priorityConfig: Record<TicketPriority, { color: string; label: string }> = {
-  low: { color: 'green', label: 'Low' },
-  medium: { color: 'orange', label: 'Medium' },
-  high: { color: 'red', label: 'High' },
-  critical: { color: 'volcano', label: 'Critical' },
+  low: { color: 'green', label: '低' },
+  medium: { color: 'orange', label: '中' },
+  high: { color: 'red', label: '高' },
+  critical: { color: 'volcano', label: '紧急' },
 };
 
 const PriorityTag = ({ priority }: { priority: TicketPriority }) => {

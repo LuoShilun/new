@@ -9,8 +9,8 @@ import Dashboard from './pages/Dashboard';
 const { Header, Content } = Layout;
 
 const navItems = [
-  { key: '/tickets', icon: <UnorderedListOutlined />, label: 'Tickets' },
-  { key: '/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
+  { key: '/tickets', icon: <UnorderedListOutlined />, label: '工单' },
+  { key: '/dashboard', icon: <DashboardOutlined />, label: '看板' },
 ];
 
 const NavBar = () => {
@@ -18,7 +18,7 @@ const NavBar = () => {
   return (
     <Header style={{ display: 'flex', alignItems: 'center', padding: '0 24px' }}>
       <div style={{ color: '#fff', fontSize: 18, fontWeight: 'bold', marginRight: 32, whiteSpace: 'nowrap' }}>
-        Ticket System
+        工单管理系统
       </div>
       <Menu
         theme="dark"

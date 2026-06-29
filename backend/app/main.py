@@ -5,12 +5,12 @@ from app.config import settings
 from app.database import Base, engine
 from app.utils.response import error
 
-# Create all tables on startup
+# 启动时自动创建表
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Ticket Management API",
-    description="Enterprise ticket management system API",
+    title="工单管理系统 API",
+    description="企业级工单管理系统后端接口",
     version="1.0.0",
 )
 
@@ -29,10 +29,10 @@ async def global_exception_handler(request: Request, exc: Exception):
 
     if isinstance(exc, AppException):
         return error(exc.status_code, exc.detail["message"])
-    return error(500, str(exc) if str(exc) else "Internal Server Error")
+    return error(500, str(exc) if str(exc) else "服务器内部错误")
 
 
-# Register routers
+# 注册路由
 from app.controllers.ticket import router as ticket_router
 from app.controllers.user import router as user_router
 from app.controllers.dashboard import router as dashboard_router
@@ -44,4 +44,4 @@ app.include_router(dashboard_router)
 
 @app.get("/")
 def root():
-    return {"message": "Ticket Management API", "docs": "/docs"}
+    return {"message": "工单管理系统 API", "docs": "/docs"}

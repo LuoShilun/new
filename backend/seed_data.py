@@ -1,4 +1,4 @@
-"""Seed script: creates tables, users, and 35+ tickets."""
+"""种子数据脚本：创建表结构、用户和 36 条测试工单。"""
 
 import random
 from datetime import date, datetime, timedelta
@@ -7,7 +7,7 @@ from app.database import Base, SessionLocal, engine
 from app.models.ticket import Ticket
 from app.models.user import User
 
-# --- Users (8) ---
+# 用户数据（8 个）
 users_data = [
     {"name": "张伟", "email": "zhangwei@example.com", "role": "admin"},
     {"name": "王芳", "email": "wangfang@example.com", "role": "admin"},
@@ -76,36 +76,36 @@ ticket_descriptions = [
 
 
 def seed():
+    """执行种子数据写入。"""
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
 
     try:
-        # Check if already seeded
+        # 检查是否已写入
         if db.query(User).count() > 0:
-            print("Database already seeded, skipping.")
+            print("数据库已包含数据，跳过种子写入。")
             return
 
-        # Insert users
+        # 插入用户
         users = []
         for u in users_data:
             user = User(**u)
             db.add(user)
             users.append(user)
         db.flush()
-        print(f"Created {len(users)} users")
+        print(f"已创建 {len(users)} 个用户")
 
-        # Insert tickets
+        # 插入工单
         today = date.today()
         tickets = []
         for i, title in enumerate(ticket_titles):
             created_days_ago = random.randint(0, 20)
             created_at = datetime.now() - timedelta(days=created_days_ago)
             status = random.choice(statuses)
-            # Overdue logic: if status is open/in_progress and due_date is in the past
             due_days = random.randint(-5, 10)
             due_date = today + timedelta(days=due_days) if random.random() > 0.3 else None
 
-            # If ticket is closed/resolved, make sure due_date is not the only reason for overdue
+            # 已关闭/已解决的工单不设逾期
             if status in ("closed", "resolved") and due_date and due_date < today:
                 due_date = today - timedelta(days=random.randint(1, 3))
 
@@ -125,12 +125,12 @@ def seed():
         for t in tickets:
             db.add(t)
         db.commit()
-        print(f"Created {len(tickets)} tickets")
-        print("Seed completed successfully!")
+        print(f"已创建 {len(tickets)} 条工单")
+        print("种子数据写入完成！")
 
     except Exception as e:
         db.rollback()
-        print(f"Seed failed: {e}")
+        print(f"种子数据写入失败: {e}")
         raise
     finally:
         db.close()

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
-  Table, Button, Space, Select, DatePicker, Input, Card, App, Popconfirm, Row, Col,
+  Table, Button, Space, Select, DatePicker, Card, App, Popconfirm, Row, Col,
 } from 'antd';
-import { PlusOutlined, SearchOutlined } from '@ant-design/icons';
+import { PlusOutlined } from '@ant-design/icons';
 import { useTicketStore } from '../store/ticketStore';
 import StatusTag from '../components/StatusTag';
 import PriorityTag from '../components/PriorityTag';
@@ -12,7 +12,7 @@ import type { Ticket, TicketStatus, TicketPriority, TicketListParams } from '../
 const { RangePicker } = DatePicker;
 
 const TicketList = () => {
-  const { tickets, total, page, pageSize, totalPages, loading, params, users, fetchTickets, fetchUsers, setParams } = useTicketStore();
+  const { tickets, total, page, pageSize, loading, params, users, fetchTickets, fetchUsers, setParams } = useTicketStore();
   const { message } = App.useApp();
 
   const [formOpen, setFormOpen] = useState(false);
@@ -39,7 +39,7 @@ const TicketList = () => {
   const handleDelete = async (id: number) => {
     try {
       await apiClient.delete(`/tickets/${id}`);
-      message.success('Ticket deleted');
+      message.success('工单已删除');
       fetchTickets();
     } catch (err: any) {
       message.error(err.message);
@@ -49,10 +49,10 @@ const TicketList = () => {
   const handleSubmit = async (values: any) => {
     if (editingTicket) {
       await apiClient.put(`/tickets/${editingTicket.id}`, values);
-      message.success('Ticket updated');
+      message.success('工单已更新');
     } else {
       await apiClient.post('/tickets', { ...values, creator_id: 1 });
-      message.success('Ticket created');
+      message.success('工单已创建');
     }
     fetchTickets();
   };
@@ -62,62 +62,51 @@ const TicketList = () => {
   };
 
   const columns = [
+    { title: 'ID', dataIndex: 'id', key: 'id', width: 60 },
+    { title: '标题', dataIndex: 'title', key: 'title', ellipsis: true },
     {
-      title: 'ID',
-      dataIndex: 'id',
-      key: 'id',
-      width: 60,
-    },
-    {
-      title: 'Title',
-      dataIndex: 'title',
-      key: 'title',
-      ellipsis: true,
-    },
-    {
-      title: 'Status',
+      title: '状态',
       dataIndex: 'status',
       key: 'status',
-      width: 120,
+      width: 100,
       render: (status: TicketStatus) => <StatusTag status={status} />,
     },
     {
-      title: 'Priority',
+      title: '优先级',
       dataIndex: 'priority',
       key: 'priority',
-      width: 100,
+      width: 80,
       render: (priority: TicketPriority) => <PriorityTag priority={priority} />,
     },
     {
-      title: 'Assignee',
+      title: '负责人',
       dataIndex: ['assignee', 'name'],
       key: 'assignee',
       width: 100,
       render: (name: string) => name || '-',
     },
     {
-      title: 'Created',
+      title: '创建时间',
       dataIndex: 'created_at',
       key: 'created_at',
       width: 170,
-      sorter: true,
-      render: (date: string) => new Date(date).toLocaleString(),
+      render: (date: string) => new Date(date).toLocaleString('zh-CN'),
     },
     {
-      title: 'Actions',
+      title: '操作',
       key: 'actions',
       width: 180,
       render: (_: any, record: Ticket) => (
         <Space>
           <Button type="link" size="small" onClick={() => window.open(`/tickets/${record.id}`, '_blank')}>
-            View
+            查看
           </Button>
           <Button type="link" size="small" onClick={() => handleEdit(record)}>
-            Edit
+            编辑
           </Button>
-          <Popconfirm title="Delete this ticket?" onConfirm={() => handleDelete(record.id)}>
+          <Popconfirm title="确认删除该工单？" onConfirm={() => handleDelete(record.id)}>
             <Button type="link" size="small" danger>
-              Delete
+              删除
             </Button>
           </Popconfirm>
         </Space>
@@ -129,11 +118,11 @@ const TicketList = () => {
     <div style={{ padding: 24 }}>
       <Row justify="space-between" align="middle" style={{ marginBottom: 16 }}>
         <Col>
-          <h2 style={{ margin: 0 }}>Tickets</h2>
+          <h2 style={{ margin: 0 }}>工单列表</h2>
         </Col>
         <Col>
           <Button type="primary" icon={<PlusOutlined />} onClick={handleCreate}>
-            Create Ticket
+            创建工单
           </Button>
         </Col>
       </Row>
@@ -142,37 +131,37 @@ const TicketList = () => {
         <Row gutter={[12, 12]}>
           <Col>
             <Select
-              placeholder="Status"
+              placeholder="状态"
               allowClear
-              style={{ width: 130 }}
+              style={{ width: 110 }}
               value={params.status}
               onChange={(v) => handleFilterChange('status', v)}
             >
-              <Select.Option value="open">Open</Select.Option>
-              <Select.Option value="in_progress">In Progress</Select.Option>
-              <Select.Option value="resolved">Resolved</Select.Option>
-              <Select.Option value="closed">Closed</Select.Option>
+              <Select.Option value="open">待处理</Select.Option>
+              <Select.Option value="in_progress">进行中</Select.Option>
+              <Select.Option value="resolved">已解决</Select.Option>
+              <Select.Option value="closed">已关闭</Select.Option>
             </Select>
           </Col>
           <Col>
             <Select
-              placeholder="Priority"
+              placeholder="优先级"
               allowClear
-              style={{ width: 130 }}
+              style={{ width: 110 }}
               value={params.priority}
               onChange={(v) => handleFilterChange('priority', v)}
             >
-              <Select.Option value="low">Low</Select.Option>
-              <Select.Option value="medium">Medium</Select.Option>
-              <Select.Option value="high">High</Select.Option>
-              <Select.Option value="critical">Critical</Select.Option>
+              <Select.Option value="low">低</Select.Option>
+              <Select.Option value="medium">中</Select.Option>
+              <Select.Option value="high">高</Select.Option>
+              <Select.Option value="critical">紧急</Select.Option>
             </Select>
           </Col>
           <Col>
             <Select
-              placeholder="Assignee"
+              placeholder="负责人"
               allowClear
-              style={{ width: 150 }}
+              style={{ width: 130 }}
               value={params.assignee_id}
               onChange={(v) => handleFilterChange('assignee_id', v)}
             >
@@ -194,13 +183,13 @@ const TicketList = () => {
           </Col>
           <Col>
             <Select
-              placeholder="Sort"
+              placeholder="排序"
               style={{ width: 120 }}
               value={params.sort_order}
               onChange={(v) => setParams({ sort_order: v, page: 1 })}
             >
-              <Select.Option value="desc">Newest First</Select.Option>
-              <Select.Option value="asc">Oldest First</Select.Option>
+              <Select.Option value="desc">最新优先</Select.Option>
+              <Select.Option value="asc">最早优先</Select.Option>
             </Select>
           </Col>
         </Row>
@@ -219,6 +208,7 @@ const TicketList = () => {
           pageSizeOptions: ['5', '10', '20', '50'],
           onChange: (p, ps) => setParams({ page: p, page_size: ps }),
         }}
+        locale={{ emptyText: '暂无工单' }}
       />
 
       <TicketForm

@@ -13,13 +13,14 @@ const Dashboard = () => {
 
   const barOption = charts
     ? {
-        title: { text: 'Tickets per Assignee' },
+        title: { text: '各负责人工单数量分布', left: 'center' },
         tooltip: { trigger: 'axis' as const },
         xAxis: {
           type: 'category' as const,
           data: charts.assignee_distribution.map((d) => d.name),
+          axisLabel: { rotate: 15 },
         },
-        yAxis: { type: 'value' as const },
+        yAxis: { type: 'value' as const, minInterval: 1 },
         series: [
           {
             type: 'bar',
@@ -32,7 +33,7 @@ const Dashboard = () => {
 
   const lineOption = charts
     ? {
-        title: { text: '7-Day Ticket Trend' },
+        title: { text: '近7天工单创建趋势', left: 'center' },
         tooltip: { trigger: 'axis' as const },
         xAxis: {
           type: 'category' as const,
@@ -57,27 +58,27 @@ const Dashboard = () => {
 
   return (
     <div style={{ padding: 24 }}>
-      <h2 style={{ marginBottom: 16 }}>Dashboard</h2>
+      <h2 style={{ marginBottom: 16 }}>数据看板</h2>
 
       <Row gutter={[16, 16]}>
         <Col xs={24} sm={12} lg={6}>
           <Card>
-            <Statistic title="Total Tickets" value={stats?.total_tickets || 0} />
+            <Statistic title="总工单数" value={stats?.total_tickets || 0} />
           </Card>
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card>
-            <Statistic title="Pending" value={stats?.pending_tickets || 0} valueStyle={{ color: '#faad14' }} />
+            <Statistic title="待处理" value={stats?.pending_tickets || 0} valueStyle={{ color: '#faad14' }} />
           </Card>
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card>
-            <Statistic title="Overdue" value={stats?.overdue_tickets || 0} valueStyle={{ color: '#ff4d4f' }} />
+            <Statistic title="已逾期" value={stats?.overdue_tickets || 0} valueStyle={{ color: '#ff4d4f' }} />
           </Card>
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card>
-            <Statistic title="Completion Rate" value={stats?.completion_rate || 0} suffix="%" />
+            <Statistic title="完成率" value={stats?.completion_rate || 0} suffix="%" />
           </Card>
         </Col>
       </Row>
